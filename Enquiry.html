@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Enquiry - Urban Threads Customer Support & Questions</title>
+    <meta name="description" content="Have questions about Urban Threads products? Submit your enquiry about sizes, availability, customization, or bulk orders. We're here to help!">
+    <meta name="keywords" content="product enquiry, fashion questions, size information, product availability, customization options, bulk orders">
+    <meta name="author" content="Urban Threads Boutique">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Product Enquiry - Urban Threads Support">
+    <meta property="og:description" content="Get answers about our products, sizes, availability, and customization options. We're here to help with your fashion questions.">
+    <meta property="og:image" content="https://urbanthreads.co.za/images/enquiry-og.jpg">
+    <meta property="og:url" content="https://urbanthreads.co.za/enquiry.html">
+    <meta property="og:type" content="website">
+    
+    <link rel="canonical" href="https://urbanthreads.co.za/enquiry.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for enquiry page */
+        .enquiry-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .enquiry-tab {
+            flex: 1;
+            padding: 1.5rem;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .enquiry-tab.active {
+            background: white;
+            border-bottom: 3px solid #6a11cb;
+            font-weight: 600;
+        }
+        
+        .enquiry-tab:hover {
+            background: rgba(106, 17, 203, 0.05);
+        }
+        
+        .enquiry-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .enquiry-content.active {
+            display: block;
+        }
+        
+        .product-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-option {
+            position: relative;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .product-option:hover {
+            border-color: #6a11cb;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.1);
+        }
+        
+        .product-option.selected {
+            border-color: #6a11cb;
+            background: linear-gradient(to right, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05));
+        }
+        
+        .product-option input[type="radio"] {
+            display: none;
+        }
+        
+        .product-content {
+            padding: 0.5rem;
+        }
+        
+        .product-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #6a11cb;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            color: #6a11cb;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .urgency-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .urgency-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .urgency-option:hover {
+            border-color: #6a11cb;
+            background: rgba(106, 17, 203, 0.05);
+        }
+        
+        .urgency-option.selected {
+            border-color: #6a11cb;
+            background: linear-gradient(to right, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05));
+        }
+        
+        .urgency-option input[type="radio"] {
+            display: none;
+        }
+        
+        .urgency-content {
+            padding: 0.5rem;
+        }
+        
+        .urgency-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #6a11cb;
+        }
+        
+        .form-submitted {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        
+        .form-submitted i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .form-submitted h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .form-submitted p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .form-submitted.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6a11cb;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <h1>Urban Threads 👕</h1>
+            <p>Loading enquiry form... 📝</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo"><i class="fas fa-tshirt"></i> Urban Threads</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home 🏠</a></li>
+                    <li><a href="about.html">About ℹ️</a></li>
+                    <li><a href="products.html">Products 👕</a></li>
+                    <li><a href="enquiry.html">Enquire ❓</a></li>
+                    <li><a href="contact.html">Contact 📞</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h1>Product Enquiry</h1>
+                <p style="text-align: center; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Have questions about our products? We're here to help! Choose the type of enquiry below and we'll get back to you within 24 hours. ⏰
+                </p>
+                
+                <!-- Enquiry Tabs -->
+                <div class="enquiry-tabs">
+                    <button class="enquiry-tab active" data-tab="product">Product Enquiry</button>
+                    <button class="enquiry-tab" data-tab="general">General Enquiry</button>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info fade-in">
+                        <h2>Quick Assistance</h2>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <div>
+                                <h3>Delivery Information</h3>
+                                <p>Standard delivery: 3-5 business days</p>
+                                <p>Express delivery: 1-2 business days</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <h3>Returns Policy</h3>
+                                <p>30-day return policy on all items</p>
+                                <p>Items must be unworn with tags attached</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-question-circle"></i>
+                            <div>
+                                <h3>FAQ</h3>
+                                <p>Check our FAQ section for quick answers to common questions</p>
+                                <a href="#faq-section" class="btn" style="padding: 0.5rem 1rem; margin-top: 0.5rem; display: inline-block;">View FAQ</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h3>Response Time</h3>
+                                <p>We typically respond to enquiries within 24 hours during business days</p>
+                                <p>Emergency enquiries: Within 4 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form fade-in" style="animation-delay: 0.2s;">
+                        <!-- Product Enquiry Form -->
+                        <div class="enquiry-content active" id="product-enquiry">
+                            <h2>Product Enquiry Form</h2>
+                            <form id="enquiry-form">
+                                <!-- Product Selection -->
+                                <div class="form-group">
+                                    <label>Select Product *</label>
+                                    <div class="product-selector" id="productSelector">
+                                        <label class="product-option">
+                                            <input type="radio" name="product" value="denim-jacket" required>
+                                            <div class="product-content">
+                                                <div class="product-icon"><i class="fas fa-tshirt"></i></div>
+                                                <div class="product-name">Denim Jacket</div>
+                                                <div class="product-price">R1,199.99</div>
+                                            </div>
+                                        </label>
+                                        <label class="product-option">
+                                            <input type="radio" name="product" value="ankle-boots" required>
+                                            <div class="product-content">
+                                                <div class="product-icon"><i class="fas fa-shoe-prints"></i></div>
+                                                <div class="product-name">Ankle Boots</div>
+                                                <div class="product-price">R1,899.99</div>
+                                            </div>
+                                        </label>
+                                        <label class="product-option">
+                                            <input type="radio" name="product" value="silk-scarf" required>
+                                            <div class="product-content">
+                                                <div class="product-icon"><i class="fas fa-scarf"></i></div>
+                                                <div class="product-name">Silk Scarf</div>
+                                                <div class="product-price">R499.99</div>
+                                            </div>
+                                        </label>
+                                        <label class="product-option">
+                                            <input type="radio" name="product" value="sweater" required>
+                                            <div class="product-content">
+                                                <div class="product-icon"><i class="fas fa-vest"></i></div>
+                                                <div class="product-name">Cashmere Sweater</div>
+                                                <div class="product-price">R899.99</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="enquiry-type">Enquiry Type *</label>
+                                    <select id="enquiry-type" name="enquiry-type" required>
+                                        <option value="">Select enquiry type</option>
+                                        <option value="size">Size Information</option>
+                                        <option value="availability">Product Availability</option>
+                                        <option value="customization">Customization Options</option>
+                                        <option value="bulk">Bulk Order</option>
+                                        <option value="material">Material & Care</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Urgency Level *</label>
+                                    <div class="urgency-selector" id="urgencySelector">
+                                        <label class="urgency-option">
+                                            <input type="radio" name="urgency" value="low" required>
+                                            <div class="urgency-content">
+                                                <i class="far fa-clock urgency-icon"></i>
+                                                <span>Low</span>
+                                                <small style="display: block; margin-top: 0.5rem; color: #666;">48h response</small>
+                                            </div>
+                                        </label>
+                                        <label class="urgency-option">
+                                            <input type="radio" name="urgency" value="medium" required>
+                                            <div class="urgency-content">
+                                                <i class="fas fa-clock urgency-icon"></i>
+                                                <span>Medium</span>
+                                                <small style="display: block; margin-top: 0.5rem; color: #666;">24h response</small>
+                                            </div>
+                                        </label>
+                                        <label class="urgency-option">
+                                            <input type="radio" name="urgency" value="high" required>
+                                            <div class="urgency-content">
+                                                <i class="fas fa-exclamation-circle urgency-icon"></i>
+                                                <span>High</span>
+                                                <small style="display: block; margin-top: 0.5rem; color: #666;">4h response</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="enquiry-message">Your Enquiry *</label>
+                                    <textarea id="enquiry-message" name="enquiry-message" rows="5" required 
+                                              placeholder="Please provide details about your enquiry, including specific questions about size, availability, customization, or any other concerns..."
+                                              minlength="20"></textarea>
+                                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                                        Minimum 20 characters required
+                                    </small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="quantity">Quantity (if applicable)</label>
+                                    <input type="number" id="quantity" name="quantity" min="1" max="1000" 
+                                           placeholder="Enter quantity for bulk orders">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="preferred-color">Preferred Color (if applicable)</label>
+                                    <input type="text" id="preferred-color" name="preferred-color" 
+                                           placeholder="e.g., Navy Blue, Black, White">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="name">Your Name *</label>
+                                    <input type="text" id="name" name="name" required 
+                                           placeholder="Enter your full name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required 
+                                           placeholder="your.email@example.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" 
+                                           placeholder="+27 11 123 4567">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company">Company/Organization (if applicable)</label>
+                                    <input type="text" id="company" name="company" 
+                                           placeholder="Your company name">
+                                </div>
+                                
+                                <div class="loading-spinner" id="formLoading">
+                                    <div class="spinner"></div>
+                                    <p style="margin-top: 1rem;">Submitting your enquiry...</p>
+                                </div>
+                                
+                                <button type="submit" class="btn" id="submitBtn">
+                                    Submit Enquiry <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- General Enquiry Form -->
+                        <div class="enquiry-content" id="general-enquiry">
+                            <h2>General Enquiry Form</h2>
+                            <form id="general-form">
+                                <div class="form-group">
+                                    <label for="subject">Subject *</label>
+                                    <input type="text" id="subject" name="subject" required 
+                                           placeholder="Brief subject of your enquiry">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="category">Enquiry Category *</label>
+                                    <select id="category" name="category" required>
+                                        <option value="">Select category</option>
+                                        <option value="order">Order Issue</option>
+                                        <option value="delivery">Delivery Question</option>
+                                        <option value="return">Return/Exchange</option>
+                                        <option value="account">Account Issue</option>
+                                        <option value="partnership">Business Partnership</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" name="message" rows="5" required 
+                                              placeholder="Please provide detailed information about your enquiry..."
+                                              minlength="20"></textarea>
+                                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                                        Minimum 20 characters required
+                                    </small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gen-name">Your Name *</label>
+                                    <input type="text" id="gen-name" name="gen-name" required 
+                                           placeholder="Enter your full name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gen-email">Email Address *</label>
+                                    <input type="email" id="gen-email" name="gen-email" required 
+                                           placeholder="your.email@example.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gen-phone">Phone Number</label>
+                                    <input type="tel" id="gen-phone" name="gen-phone" 
+                                           placeholder="+27 11 123 4567">
+                                </div>
+                                
+                                <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                            </form>
+                        </div>
+                        
+                        <!-- Form Submission Message -->
+                        <div class="form-submitted" id="formSubmitted">
+                            <i class="fas fa-check-circle"></i>
+                            <h2>Thank You!</h2>
+                            <p>Your enquiry has been submitted successfully. We'll get back to you within the specified response time based on your urgency level.</p>
+                            <p><strong>Reference Number:</strong> <span id="referenceNumber">UT-2025-001</span></p>
+                            <button class="btn" onclick="resetEnquiryForm()">Submit Another Enquiry</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div id="faq-section" style="margin-top: 4rem;">
+                    <h2 style="text-align: center; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            What is your return policy?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We offer a 30-day return policy on all items. Items must be unworn, unwashed, and with original tags attached. Returns are free for items over R500. For items under R500, a R50 return shipping fee applies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            How long does delivery take?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Standard delivery takes 3-5 business days. Express delivery is available for an additional R100 and takes 1-2 business days. We deliver nationwide across South Africa. International shipping is also available with varying delivery times.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Do you offer customization services?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes! We offer customization services including embroidery, printing, and alterations. Please contact us with your specific requirements for a custom quote. Minimum order quantities may apply for customizations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            What payment methods do you accept?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, EFT payments, and cash on delivery (available in select areas). All transactions are secure and encrypted.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Do you offer bulk discounts?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes, we offer volume discounts for bulk orders. Discounts start at 10% for orders over 50 units and can go up to 30% for very large orders. Please use the bulk order enquiry option above for a custom quote.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            What are your store hours?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Our physical stores are open Monday-Friday 9:00 AM - 6:00 PM, Saturday 9:00 AM - 4:00 PM, and Sunday 10:00 AM - 2:00 PM. Our online store is available 24/7 for your convenience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Urban Threads 👕</h3>
+                    <p>Your destination for urban fashion and lifestyle. We bring you the latest trends with quality you can trust.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Follow us on Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links 🔗</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="enquiry.html">Enquire</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Care 💖</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Payment Methods</a></li>
+                        <li><a href="#">Track Your Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info 📞</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Johannesburg</li>
+                        <li><i class="fas fa-phone"></i> +27 11 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@urbanthreads.co.za</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Urban Threads Boutique. All rights reserved. | Designed with ❤️ for fashion lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Enquiry page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.enquiry-tab');
+            const contents = document.querySelectorAll('.enquiry-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${targetTab}-enquiry`) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Product selection styling
+            const productOptions = document.querySelectorAll('.product-option');
+            productOptions.forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                radio.addEventListener('change', function() {
+                    productOptions.forEach(opt => opt.classList.remove('selected'));
+                    if (this.checked) {
+                        option.classList.add('selected');
+                    }
+                });
+            });
+            
+            // Urgency selection styling
+            const urgencyOptions = document.querySelectorAll('.urgency-option');
+            urgencyOptions.forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                radio.addEventListener('change', function() {
+                    urgencyOptions.forEach(opt => opt.classList.remove('selected'));
+                    if (this.checked) {
+                        option.classList.add('selected');
+                    }
+                });
+            });
+            
+            // Form submission handling
+            const enquiryForm = document.getElementById('enquiry-form');
+            const generalForm = document.getElementById('general-form');
+            const formSubmitted = document.getElementById('formSubmitted');
+            const formLoading = document.getElementById('formLoading');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    formLoading.style.display = 'block';
+                    submitBtn.style.display = 'none';
+                    
+                    // Simulate form submission
+                    setTimeout(() => {
+                        formLoading.style.display = 'none';
+                        enquiryForm.style.display = 'none';
+                        formSubmitted.classList.add('show');
+                        
+                        // Generate random reference number
+                        const refNumber = 'UT-' + new Date().getFullYear() + '-' + 
+                                        Math.floor(1000 + Math.random() * 9000);
+                        document.getElementById('referenceNumber').textContent = refNumber;
+                    }, 2000);
+                });
+            }
+            
+            if (generalForm) {
+                generalForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    
+                    // Simulate form submission
+                    setTimeout(() => {
+                        showNotification('Your general enquiry has been submitted successfully!', 'success');
+                        generalForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            }
+        });
+        
+        function resetEnquiryForm() {
+            const enquiryForm = document.getElementById('enquiry-form');
+            const formSubmitted = document.getElementById('formSubmitted');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            formSubmitted.classList.remove('show');
+            enquiryForm.style.display = 'block';
+            submitBtn.style.display = 'block';
+            enquiryForm.reset();
+            
+            // Reset custom styles
+            document.querySelectorAll('.product-option, .urgency-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
